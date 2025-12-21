@@ -2,17 +2,52 @@
 <html>
 <head>
   <title>开源会议记录</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .meeting-bg {
+      background-image: url("卡通会议桌插图地址"); /* 替换为下载的会议桌卡通图 */
+      background-size: cover;
+      padding: 40px;
+    }
+    .record-card {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .cartoon-icon {
+      width: 50px;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+  </style>
 </head>
 <body>
-  <h2>开源会议记录</h2>
-  <form id="meetingForm">
-    <input type="text" id="meetingName" placeholder="会议名称" required><br>
-    <input type="text" id="location" placeholder="地点" required><br>
-    <input type="date" id="date" required><br>
-    <textarea id="notes" placeholder="会议内容"></textarea><br>
-    <button type="submit">保存记录</button>
-  </form>
-  <script src="../js/script.js"></script>
+  <div class="meeting-bg">
+    <div class="record-card">
+      <h2><img src="会议图标地址" class="cartoon-icon"> 开源会议记录器</h2>
+      <input type="text" placeholder="会议名称（如：开源社区周会）" id="name">
+      <input type="text" placeholder="地点（线上/线下）" id="location">
+      <textarea placeholder="会议事件（分点记录）" id="events" rows="4"></textarea>
+      <button onclick="generateRecord()">生成记录</button>
+      <div id="recordResult" style="margin-top: 20px;"></div>
+    </div>
+  </div>
+
+  <script>
+    function generateRecord() {
+      const name = document.getElementById('name').value;
+      const location = document.getElementById('location').value;
+      const events = document.getElementById('events').value.split('\n').map(e => `<li>• ${e}</li>`).join('');
+      document.getElementById('recordResult').innerHTML = `
+        <div style="background: #FFF0F0; padding: 15px; border-radius: 10px;">
+          <h3>🎉 ${name}</h3>
+          <p>📍 地点：${location}</p>
+          <p>📝 事件记录：</p>
+          <ul>${events}</ul>
+        </div>
+      `;
+    }
+  </script>
 </body>
 </html>
