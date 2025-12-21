@@ -1,14 +1,67 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>开源心得记录</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <title>开源心得</title>
+  <style>
+    .note-container {
+      background: #FFF9E6;
+      padding: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      background: url("卡通笔记本背景图"); /* 替换为笔记本卡通背景 */
+      background-size: cover;
+      padding: 40px 20px;
+      border: none;
+      border-radius: 15px;
+      font-family: "Comic Neue", cursive;
+      font-size: 18px;
+    }
+    .stickers {
+      margin-top: 10px;
+    }
+    .sticker {
+      width: 30px;
+      cursor: pointer;
+      margin: 0 5px;
+    }
+  </style>
 </head>
 <body>
-  <h2>开源心得记录</h2>
-  <textarea id="noteContent" placeholder="输入你的开源心得..."></textarea><br>
-  <button onclick="saveNote()">保存心得</button>
-  <div id="savedNotes"></div> <!-- 显示已保存心得 -->
-  <script src="../js/script.js"></script>
+  <div class="note-container">
+    <h2>📖 我的开源心得</h2>
+    <textarea id="noteContent" placeholder="今天学习了什么开源知识？写下你的心得吧~"></textarea>
+    <div class="stickers">
+      <!-- 粘贴卡通贴纸图片（从Flaticon下载） -->
+      <img src="星星贴纸地址" class="sticker" onclick="addSticker('⭐')">
+      <img src="齿轮贴纸地址" class="sticker" onclick="addSticker('⚙️')">
+    </div>
+    <button onclick="saveNote()">保存心得</button>
+    <div id="noteList"></div>
+  </div>
+
+  <script>
+    // 添加卡通贴纸到内容
+    function addSticker(emoji) {
+      const textarea = document.getElementById('noteContent');
+      textarea.value += emoji;
+    }
+
+    // 保存心得
+    function saveNote() {
+      const content = document.getElementById('noteContent').value;
+      if (content) {
+        const date = new Date().toLocaleDateString();
+        const note = `<div style="margin: 10px 0; padding: 15px; background: #E8F4F8; border-radius: 10px;">
+          <small>🗓️ ${date}</small><br>${content}
+        </div>`;
+        document.getElementById('noteList').innerHTML += note;
+        document.getElementById('noteContent').value = '';
+      }
+    }
+  </script>
 </body>
 </html>
